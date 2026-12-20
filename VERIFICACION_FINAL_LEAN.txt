@@ -1,0 +1,31 @@
+﻿VERIFICACION FORMAL FINAL EN LEAN 4.36.0 + MATHLIB
+Teorema #1552 de MILO (filtros_mod5_SC2345_y_acoplamiento_mod32_c1_8_159)
+Fecha local (Honda, Tolima): 2026-12-20 12:47:08
+Modo de ejecucion: serie (LEAN_NUM_THREADS=1, -j 1)
+EXIT_CODE_1 (Teorema1552FiltrosMod5Mod32.lean): 0
+EXIT_CODE_2 (Teorema1552FiltrosMod5Mod32Verificado.lean): 0
+Errores: 0 | Advertencias: 0 | sorry: 0 | sorryAx: 0 | native_decide: 0
+Axiomas reportados (#print axioms): exclusivamente axiomas estandar de Lean 4
+LEAN_ACTIVOS: 0
+
+'CuadradosMagicos3x3.Nivel3.Seccion8_159.filtros_mod5_SC2345_y_acoplamiento_mod32_c1_8_159' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.Seccion8_159.filtros_mod5_SC2345_y_acoplamiento_mod32_c1_8_159' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.Seccion8_159.clasificacion_exacta_mod32_directa_1552' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.Seccion8_159.cierre_cota_4W2_y_prohibidos_1552' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.Seccion8_159.cota_estricta_rama_conjugada_9W2_1552' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.Seccion8_159.testigos_realizacion_y_necesidad_1552' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.Seccion8_159.teorema_1552_maestro' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,151 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\title{\textbf{Filtros exactos m\'odulo $5$ en \texttt{\#2--\#5 SC} (\texttt{EqD:r}) y cierre cruzado incondicional $\bmod\,5 \times \bmod\,32$ en la rama directa ($c = 1$, Nivel 3)}\\[0.4em]
+\large Teorema \#1552 del \'Indice Maestro de MILO (\texttt{filtros\_mod5\_SC2345\_y\_acoplamiento\_mod32\_c1\_8\_159})}
+\author{Guillermo Antonio Rojas Avil\'es\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{20 de diciembre de 2026}
+
+\makeatletter
+\newcommand{\tablacaption}[1]{%
+  \refstepcounter{table}%
+  \par\smallskip\noindent\parbox{\textwidth}{\centering\small\textbf{Tabla \thetable:} #1}\par\medskip
+}
+\makeatother
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+En el marco del problema abierto de los cuadrados m\'agicos $3\times 3$ de nueve cuadrados perfectos estrictamente positivos ($9/9$, $+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, ocho sumas m\'agicas iguales y primitividad), el Nivel 3 de MILO ($\omega(E) = 3$) concentra parte de su frontera de $c = 1$ en las configuraciones \texttt{\#2--\#5 SC} (\texttt{EqD:r}). En la Secci\'on 8.159, el \textbf{Teorema \#1552} (\path{filtros_mod5_SC2345_y_acoplamiento_mod32_c1_8_159}) establece leyes exactas de selecci\'on de rama m\'odulo $5$ —separando $k = 1$ frente a $k = 2$ en rama directa y $k = 1$ frente a $k = 3$ en rama conjugada— y las acopla con el m\'odulo $32$ bajo $W \equiv 1 \pmod{16}$ y $g_1^2 + g_2^2$ impar. En este art\'iculo presentamos la demostraci\'on completa y cuatro motores estructurales certificados en Lean 4.36.0 + Mathlib: (i) la clasificaci\'on exacta de todos los residuos alcanzables m\'odulo $32$ en rama directa ($\{1, 5, 17\}$ si $V \bmod 5 \in \{1, 2\}$ y $\{5, 13, 21, 29\}$ si $V \bmod 5 \in \{3, 4\}$); (ii) el cierre directo bajo la cota $g_1^2 + g_2^2 \le 4 W^2$ (excluyendo $V \bmod 5 \in \{3, 4\}$); (iii) la contraparte exacta en rama conjugada ($V \bmod 5 \in \{2, 4\} \implies k = 3 \land 9 W^2 < 2 (g_1^2 + g_2^2)$); y (iv) testigos constructivos en $W = 17$ que realizan todos los residuos permitidos junto con contraejemplos de necesidad de $W \equiv 1 \pmod{16}$ y $5 \nmid W$.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrado m\'agico de cuadrados $3\times 3$, Nivel 3 ($\omega(E) = 3$), configuraciones \texttt{\#2--\#5 SC}, filtros m\'odulo $5$, acoplamiento m\'odulo $32$, verificaci\'on formal en Lean 4, Proyecto MILO.
+
+\section{Introducci\'on y alcance del resultado}
+
+El problema del cuadrado m\'agico $3\times 3$ de cuadrados perfectos pide hallar nueve enteros positivos distintos cuyos cuadrados conformen una matriz $3\times 3$ primitiva con las ocho sumas m\'agicas (tres filas, tres columnas y dos diagonales) iguales a $3 E^2$, siendo $E \in \mathbb{Z}_{>0}$ la ra\'iz central. El problema ha sido estudiado desde perspectivas diof\'anticas y de geometr\'ia aritm\'etica por Bremner~\cite{bremner}, Cain~\cite{cain}, Rome y Yamagishi~\cite{romeyamagishi}, y Auel y Singer~\cite{auelsinger}.
+
+En la estratificaci\'on de MILO por el n\'umero de factores primos distintos $\omega(E)$ del centro, los niveles $N_1$ ($\omega(E) = 1$) y $N_2$ ($\omega(E) = 2$) est\'an cerrados. En el Nivel 3 ($N_3$, $\omega(E) = 3$), la rama $c = 1$ mantiene entre sus configuraciones abiertas el bloque \texttt{\#2--\#5 SC} (\texttt{EqD:r}), donde la suma de cuadrados $S = g_1^2 + g_2^2$ satisface una congruencia de escala $S \equiv V W^2 \pmod 5$ con $5 \nmid W$, acoplada a dos ramas geom\'etricas: la \emph{rama directa} ($g_1 = \pm k W$, $k \in \{1, 2\}$) y la \emph{rama conjugada} ($|g_1 \pm g_2| = k W$, $k \in \{1, 3\}$).
+
+En la Secci\'on 8.159 (\path{FORMAL_N3/ProyeccionDosBloquesC1_y_Delta48C2_8_159.lean}, l\'ineas 288--419), el \textbf{Teorema \#1552} determina el valor exacto de $k$ a partir de $V \bmod 5$ en ambas ramas y cruza dicha selecci\'on con la aritm\'etica $2$-\'adica m\'odulo $32$.
+
+\medskip
+\noindent\textbf{Enunciado formal del Teorema \#1552.}
+Para cualesquiera enteros $W, g_1, g_2, k, V \in \mathbb{Z}$ con $5 \nmid W$ y $(g_1^2 + g_2^2) \equiv V W^2 \pmod 5$:
+\begin{enumerate}
+\item (\emph{Rama directa $\bmod\,5$}) Si $k \in \{1, 2\}$ y $g_1 = \pm k W$, entonces $V \bmod 5 \in \{1, 2\} \implies k = 1$, y $V \bmod 5 \in \{3, 4\} \implies k = 2$.
+\item (\emph{Rama conjugada $\bmod\,5$}) Si $k \in \{1, 3\}$ y $|g_1 \pm g_2| = k W$, entonces $V \bmod 5 \in \{1, 3\} \implies k = 1$, y $V \bmod 5 \in \{2, 4\} \implies k = 3$.
+\item (\emph{Cierre cruzado $\bmod\,5 \times \bmod\,32$}) En rama directa con $W > 0$, $W \equiv 1 \pmod{16}$ y $g_1^2 + g_2^2$ impar:
+\begin{itemize}
+\item si $V \bmod 5 \in \{1, 2\}$, entonces $(g_1^2 + g_2^2) \bmod 32 \notin \{13, 21, 29\}$;
+\item si $V \bmod 5 \in \{3, 4\}$, entonces $4 W^2 < g_1^2 + g_2^2$.
+\end{itemize}
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+El Teorema \#1552 y sus cuatro motores cierran incondicionalmente las combinaciones incompatibles de $(V \bmod 5, k)$ en ambas ramas de \texttt{\#2--\#5 SC} (\texttt{EqD:r}), descartan los residuos $\{13, 21, 29\} \bmod 32$ cuando $V \bmod 5 \in \{1, 2\}$, y cierran el r\'egimen $g_1^2 + g_2^2 \le 4 W^2$ cuando $V \bmod 5 \in \{3, 4\}$ (as\'i como $2(g_1^2 + g_2^2) \le 9 W^2$ en rama conjugada cuando $V \bmod 5 \in \{2, 4\}$). Este resultado \emph{no} cierra por s\'i solo los casos remanentes con $V \bmod 5 = 0$ o residuos $\{1, 5, 17\} \bmod 32$, ni el cierre global de $N_3$, ni el problema general $9/9$ para $\omega(E) \ge 4$.
+
+\section{An\'alisis modular y motores estructurales}
+
+\subsection{Selecci\'on de rama m\'odulo $5$ (ramas directa y conjugada)}
+
+Como los cuadrados en $\mathbb{Z}/5\mathbb{Z}$ son $\{0, 1, 4\}$, y $5 \nmid W$ implica $W^2 \bmod 5 \in \{1, 4\}$, el cociente $V \equiv (g_1^2 + g_2^2) / W^2 \pmod 5$ queda fuertemente restringido:
+\begin{itemize}
+\item \emph{Rama directa ($g_1^2 = k^2 W^2$):} $V \equiv k^2 + g_2^2 / W^2 \pmod 5$. Como $g_2^2 / W^2 \bmod 5 \in \{0, 1, 4\}$, para $k = 1$ se obtiene $V \bmod 5 \in \{1 + 0, 1 + 1, 1 + 4\} = \{0, 1, 2\}$, mientras que para $k = 2$ ($k^2 \equiv 4$) se obtiene $V \bmod 5 \in \{4 + 0, 4 + 1, 4 + 4\} = \{0, 3, 4\}$. Las partes no nulas $\{1, 2\}$ y $\{3, 4\}$ son disjuntas, fijando un\'ivocamente $k$.
+\item \emph{Rama conjugada ($2 (g_1^2 + g_2^2) = k^2 W^2 + m^2$):} usando la identidad de paralelogramo $2 (g_1^2 + g_2^2) = (g_1 + g_2)^2 + (g_1 - g_2)^2$ y dividiendo por $2 W^2 \bmod 5$ (multiplicar por $3 \bmod 5$), para $k = 1$ ($k^2 = 1$) resulta $V \bmod 5 \in 3 \cdot \{0, 1, 2\} = \{0, 1, 3\}$, y para $k = 3$ ($k^2 \equiv 4$) resulta $V \bmod 5 \in 3 \cdot \{0, 3, 4\} = \{0, 2, 4\}$. Nuevamente las partes no nulas $\{1, 3\}$ y $\{2, 4\}$ son disjuntas.
+\end{itemize}
+
+\subsection{Motores 1, 2 y 3: clasificaci\'on exacta $\bmod\,32$ y cota conjugada $9 W^2$}
+
+Bajo $W \equiv 1 \pmod{16}$, escribiendo $W = 16 t + 1$ se obtiene $W^2 = 32 (8 t^2 + t) + 1 \equiv 1 \pmod{32}$.
+\begin{enumerate}
+\item \emph{Motor 1 (\path{clasificacion_exacta_mod32_directa_1552}):} si $V \bmod 5 \in \{1, 2\}$, entonces $k = 1$, luego $g_1^2 = W^2$ es impar y la imparidad de $g_1^2 + g_2^2$ fuerza $g_2 = 2 t$ par. Como $t^2 \bmod 8 \in \{0, 1, 4\}$, $g_2^2 = 4 t^2 \bmod 32 \in \{0, 4, 16\}$, por lo que
+\[
+(g_1^2 + g_2^2) \bmod 32 \in \{1, 5, 17\},
+\]
+excluyendo en particular $\{13, 21, 29\}$. Por el contrario, si $V \bmod 5 \in \{3, 4\}$, entonces $k = 2$, $g_1^2 = 4 W^2 \equiv 4 \pmod{32}$ y $g_2$ debe ser impar ($g_2^2 \equiv 1 \pmod 8$), forzando
+\[
+(g_1^2 + g_2^2) \bmod 32 \in \{5, 13, 21, 29\}.
+\]
+\item \emph{Motor 2 (\path{cierre_cota_4W2_y_prohibidos_1552}):} cuando $V \bmod 5 \in \{3, 4\}$, como $g_2$ es impar resulta $g_2 \neq 0$ y $g_1^2 + g_2^2 = 4 W^2 + g_2^2 > 4 W^2$. Luego toda configuraci\'on con $g_1^2 + g_2^2 \le 4 W^2$ descarta $V \bmod 5 \in \{3, 4\}$.
+\item \emph{Motor 3 (\path{cota_estricta_rama_conjugada_9W2_1552}):} en la rama conjugada con $V \bmod 5 \in \{2, 4\}$ y $g_1^2 + g_2^2$ impar, se tiene $k = 3$ y $2 (g_1^2 + g_2^2) = 9 W^2 + m^2$. Si fuera $m = 0$, entonces $9 W^2 \equiv 2 \pmod 4$, imposible pues $W^2 \bmod 4 \in \{0, 1\}$. Luego $m \neq 0$ y $9 W^2 < 2 (g_1^2 + g_2^2)$.
+\end{enumerate}
+
+\section{Testigos constructivos de realizaci\'on y necesidad de hip\'otesis}
+
+La verificaci\'on independiente en SymPy (\path{PRUEBAS/verificar_teorema_1552_sympy.py}) y el Motor 4 (\path{testigos_realizacion_y_necesidad_1552}) confirman que todos los residuos permitidos se alcanzan y que cada hip\'otesis es estrictamente necesaria (Tabla~\ref{tab:testigos1552}).
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|l|l|r|r|r|l|}
+\hline
+Tipo de testigo & $(W, g_1, g_2, k)$ & $S = g_1^2 + g_2^2$ & $S \bmod 32$ & $V \bmod 5$ & Propiedad demostrada \\
+\hline
+Realizaci\'on $k = 1$ & $(17, 17, 0, 1)$ & $289$ & $1$ & $1$ & Alcanza $1 \bmod 32$ \\
+Realizaci\'on $k = 1$ & $(17, 17, 2, 1)$ & $293$ & $5$ & $2$ & Alcanza $5 \bmod 32$ \\
+Realizaci\'on $k = 1$ & $(17, 17, 20, 1)$ & $689$ & $17$ & $1$ & Alcanza $17 \bmod 32$ \\
+Realizaci\'on $k = 2$ & $(17, 34, 1, 2)$ & $1\,157$ & $5$ & $3$ & $1\,157 > 4 \cdot 17^2 = 1\,156$ \\
+Sin $W \equiv 1\;(16)$ & $(3, 3, 2, 1)$ & $13$ & $13$ & $2$ & Alcanza $13 \bmod 32$ prohibido \\
+Sin $5 \nmid W$ & $(5, 10, 5, 2)$ & $125$ & $29$ & $1$ & $V = 1$ con $k = 2 \neq 1$ \\
+\hline
+\end{tabular}
+\tablacaption{Testigos constructivos de realizaci\'on y de necesidad de hip\'otesis del Teorema \#1552.}
+\label{tab:testigos1552}
+\end{center}
+
+\section{Verificaci\'on formal en Lean 4.36.0 + Mathlib}
+
+La formalizaci\'on consta de dos m\'odulos compilados en serie (\path{LEAN_NUM_THREADS=1}, \path{-j 1}, \path{LEAN_ACTIVOS: 0}):
+\begin{itemize}
+\item \path{Teorema1552FiltrosMod5Mod32.lean} (extracto puro del Teorema \#1552);
+\item \path{Teorema1552FiltrosMod5Mod32Verificado.lean} (objetivo Lake con los cuatro motores y el Teorema Maestro).
+\end{itemize}
+Ambos concluyeron con \path{EXIT_CODE = 0}, $0$ errores, $0$ advertencias, $0$ \path{sorry}, $0$ \path{sorryAx} y sin \path{native_decide}. La Tabla~\ref{tab:lean1552} resume las declaraciones certificadas y sus axiomas reportados por \path{#print axioms}.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|p{4.9cm}|p{5.7cm}|p{4.1cm}|}
+\hline
+Declaraci\'on Lean 4 & Contenido matem\'atico certificado & Axiomas (\path{#print axioms}) \\
+\hline
+\path{filtros_mod5_SC2345_y_acoplamiento_mod32_c1_8_159} & Teorema \#1552 puro: filtros $\bmod\,5$ y cierre cruzado $\bmod\,5 \times \bmod\,32$ & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{clasificacion_exacta_mod32_directa_1552} & Clasificaci\'on exacta $\bmod\,32$: $\{1, 5, 17\}$ vs.\ $\{5, 13, 21, 29\}$ & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{cierre_cota_4W2_y_prohibidos_1552} & Cierre bajo $g_1^2 + g_2^2 \le 4 W^2$ ($V \bmod 5 \notin \{3, 4\}$) & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{cota_estricta_rama_conjugada_9W2_1552} & Cota conjugada: $V \bmod 5 \in \{2, 4\} \implies k = 3 \land 9 W^2 < 2 S$ & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{testigos_realizacion_y_necesidad_1552} & Realizaciones en $W = 17$ y contraejemplos $W = 3, 5$ & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{teorema_1552_maestro} & Conjunci\'on maestra del Teorema \#1552 y sus motores & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\end{tabular}
+\tablacaption{Correspondencia formal en Lean 4.36.0 + Mathlib para el Teorema \#1552 de MILO.}
+\label{tab:lean1552}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{bremner} A. Bremner, \emph{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+\bibitem{cain} A. J. Cain, \emph{On the $3\times 3$ magic square of squares problem}, manuscrito t\'ecnico y notas diof\'anticas (2019).
+\bibitem{romeyamagishi} N. Rome y S. Yamagishi, \emph{On the $3\times 3$ magic square of squares}, preimpreso arXiv (2024).
+\bibitem{auelsinger} A. Auel y J. Singer, \emph{Arithmetic geometry of $3\times 3$ magic squares of squares}, notas de investigaci\'on (2025).
+\bibitem{milo1552} G. A. Rojas Avil\'es, \emph{M\'odulo formal \path{FORMAL_N3/ProyeccionDosBloquesC1_y_Delta48C2_8_159.lean}}, l\'ineas 288--419 (Teorema \#1552), Proyecto MILO, 2026.
+\bibitem{demo1552} G. A. Rojas Avil\'es, \emph{Demostraci\'on completa del Teorema \#1552 de MILO}, documento adjunto \path{Demostracion_Completa_Teorema_1552.pdf}, Proyecto MILO, 2026.
+\end{thebibliography}
+
+\end{document}

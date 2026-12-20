@@ -1,0 +1,200 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\title{\textbf{Demostraci\'on completa del Teorema \#1552 de MILO: filtros exactos m\'odulo $5$ en \texttt{\#2--\#5 SC} y cierre cruzado $\bmod\,5 \times \bmod\,32$}}
+\author{Guillermo Antonio Rojas Avil\'es\\
+MILO, Honda, Tolima, Colombia\\
+\url{https://cuadradosmagicos3x3.com/}}
+\date{20 de diciembre de 2026}
+
+\makeatletter
+\newcommand{\tablacaption}[1]{%
+  \refstepcounter{table}%
+  \par\smallskip\noindent\parbox{\textwidth}{\centering\small\textbf{Tabla \thetable:} #1}\par\medskip
+}
+\makeatother
+
+\begin{document}
+\maketitle
+
+\section{Introducci\'on y alcance del resultado}
+
+En el problema $9/9$ de cuadrados m\'agicos $3\times 3$ de cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, ocho sumas m\'agicas iguales y primitividad), el Nivel 3 de MILO ($\omega(E) = 3$) estudia en la Secci\'on 8.159 el bloque \texttt{\#2--\#5 SC} (\texttt{EqD:r}) de la rama $c = 1$. En dicho bloque, la suma de dos cuadrados $S = g_1^2 + g_2^2$ satisface una congruencia de escala $S \equiv V W^2 \pmod 5$ con $5 \nmid W$, acoplada a la rama directa ($g_1 = \pm k W$, $k \in \{1, 2\}$) o a la rama conjugada ($|g_1 \pm g_2| = k W$, $k \in \{1, 3\}$).
+
+\medskip
+\noindent\textbf{Enunciado completo del Teorema \#1552 y sus motores estructurales.}
+\begin{itemize}
+\item \textbf{Teorema \#1552 (\path{filtros_mod5_SC2345_y_acoplamiento_mod32_c1_8_159}):}
+  \begin{enumerate}
+  \item Rama directa $\bmod\,5$: $V \bmod 5 \in \{1, 2\} \implies k = 1$, y $V \bmod 5 \in \{3, 4\} \implies k = 2$.
+  \item Rama conjugada $\bmod\,5$: $V \bmod 5 \in \{1, 3\} \implies k = 1$, y $V \bmod 5 \in \{2, 4\} \implies k = 3$.
+  \item Cierre cruzado $\bmod\,5 \times \bmod\,32$ en rama directa ($W > 0$, $W \equiv 1 \pmod{16}$, $5 \nmid W$, $S$ impar): $V \bmod 5 \in \{1, 2\} \implies S \bmod 32 \notin \{13, 21, 29\}$, y $V \bmod 5 \in \{3, 4\} \implies 4 W^2 < S$.
+  \end{enumerate}
+\item \textbf{Motor 1 (\path{clasificacion_exacta_mod32_directa_1552}):} Clasificaci\'on completa $\bmod\,32$: $V \bmod 5 \in \{1, 2\} \implies S \bmod 32 \in \{1, 5, 17\}$, y $V \bmod 5 \in \{3, 4\} \implies S \bmod 32 \in \{5, 13, 21, 29\}$.
+\item \textbf{Motor 2 (\path{cierre_cota_4W2_y_prohibidos_1552}):} Bajo $S \le 4 W^2$, se descartan $V \bmod 5 \in \{3, 4\}$.
+\item \textbf{Motor 3 (\path{cota_estricta_rama_conjugada_9W2_1552}):} En rama conjugada con $S$ impar y $V \bmod 5 \in \{2, 4\}$, se fuerza $k = 3$ y $9 W^2 < 2 S$.
+\item \textbf{Motor 4 (\path{testigos_realizacion_y_necesidad_1552}):} Realizaciones exactas en $W = 17$ de $\{1, 5, 17\} \bmod 32$ y $k = 2$, junto con contraejemplos de necesidad de $W \equiv 1 \pmod{16}$ ($W = 3$) y $5 \nmid W$ ($W = 5$).
+\end{itemize}
+
+\medskip
+\noindent\textbf{Delimitaci\'on honesta del alcance.}
+Esta demostraci\'on certifica de manera incondicional los filtros m\'odulo $5$, el acoplamiento $\bmod\,5 \times \bmod\,32$ en rama directa y la cota $9 W^2 < 2 S$ en rama conjugada de \texttt{\#2--\#5 SC}. Quedan abiertos los casos remanentes con $V \bmod 5 = 0$ o residuos $\{1, 5, 17\} \bmod 32$, el cierre global de $N_3$ y el problema general $9/9$ con $\omega(E) \ge 4$.
+
+\section{Paso 1: Filtros exactos m\'odulo $5$ en rama directa}
+
+Para cualquier entero $z \in \mathbb{Z}$, los cuadrados m\'odulo $5$ recorren $\{0^2, 1^2, 2^2, 3^2, 4^2\} \bmod 5 = \{0, 1, 4\}$. Si $5 \nmid W$, entonces $W \bmod 5 \in \{1, 2, 3, 4\}$, luego
+\[
+W^2 \bmod 5 \in \{1, 4\}.
+\]
+Supongamos ahora $g_1 = \pm k W$ con $k \in \{1, 2\}$ y $(g_1^2 + g_2^2) \equiv V W^2 \pmod 5$. Entonces $g_1^2 = k^2 W^2$, por lo que
+\[
+(k^2 (W^2 \bmod 5) + (g_2^2 \bmod 5)) \equiv (V \bmod 5)(W^2 \bmod 5) \pmod 5.
+\]
+Analizamos los dos valores posibles de $k$:
+\begin{itemize}
+\item Si $k = 1$: $k^2 = 1$. Cuando $W^2 \equiv 1 \pmod 5$, $g_1^2 + g_2^2 \equiv 1 + \{0, 1, 4\} = \{0, 1, 2\} \pmod 5$, luego $V \bmod 5 \in \{0, 1, 2\}$. Cuando $W^2 \equiv 4 \pmod 5$, $g_1^2 + g_2^2 \equiv 4 + \{0, 1, 4\} = \{0, 3, 4\} \pmod 5$, y dividiendo por $4 \equiv -1 \pmod 5$ resulta $V \bmod 5 \in \{0, 2, 1\}$.
+\item Si $k = 2$: $k^2 = 4$. Cuando $W^2 \equiv 1 \pmod 5$, $g_1^2 + g_2^2 \equiv 4 + \{0, 1, 4\} = \{0, 3, 4\} \pmod 5$, luego $V \bmod 5 \in \{0, 3, 4\}$. Cuando $W^2 \equiv 4 \pmod 5$, $4 \cdot 4 = 16 \equiv 1$, luego $g_1^2 + g_2^2 \equiv 1 + \{0, 1, 4\} = \{0, 1, 2\} \pmod 5$, y dividiendo por $4 \equiv -1 \pmod 5$ resulta $V \bmod 5 \in \{0, 4, 3\}$.
+\end{itemize}
+En consecuencia, $V \bmod 5 \in \{1, 2\}$ descarta $k = 2$ (forzando $k = 1$), y $V \bmod 5 \in \{3, 4\}$ descarta $k = 1$ (forzando $k = 2$).
+
+\section{Paso 2: Filtros exactos m\'odulo $5$ en rama conjugada}
+
+Supongamos $|g_1 + g_2| = k W$ o $|g_1 - g_2| = k W$ con $k \in \{1, 3\}$ y $5 \nmid W$. Por la identidad del paralelogramo,
+\[
+2 (g_1^2 + g_2^2) = (g_1 + g_2)^2 + (g_1 - g_2)^2.
+\]
+Como $|x|^2 = x^2$, en cualquiera de los dos casos existe $m \in \{g_1 - g_2,\; g_1 + g_2\}$ tal que
+\[
+2 (g_1^2 + g_2^2) = k^2 W^2 + m^2.
+\]
+Multiplicando la congruencia $(g_1^2 + g_2^2) \equiv V W^2 \pmod 5$ por $2$, obtenemos
+\[
+(k^2 W^2 + m^2) \equiv 2 V W^2 \pmod 5.
+\]
+Como $m^2 \bmod 5 \in \{0, 1, 4\}$ y $W^2 \bmod 5 \in \{1, 4\}$, el cociente $2 V \bmod 5$ pertenece a $\{0, 1, 2\}$ si $k = 1$ ($k^2 = 1$), y a $\{0, 3, 4\}$ si $k = 3$ ($k^2 = 9 \equiv 4 \pmod 5$). Multiplicando por $2^{-1} \equiv 3 \pmod 5$:
+\begin{align*}
+k = 1 &\implies V \bmod 5 \in 3 \cdot \{0, 1, 2\} \bmod 5 = \{0, 1, 3\}, \\
+k = 3 &\implies V \bmod 5 \in 3 \cdot \{0, 3, 4\} \bmod 5 = \{0, 2, 4\}.
+\end{align*}
+Por tanto, $V \bmod 5 \in \{1, 3\} \implies k = 1$, y $V \bmod 5 \in \{2, 4\} \implies k = 3$.
+
+\section{Paso 3: Acoplamiento $\bmod\,5 \times \bmod\,32$ y clasificaci\'on exacta (Motor 1 y Motor 2)}
+
+Supongamos ahora $W \equiv 1 \pmod{16}$, $5 \nmid W$ y $S = g_1^2 + g_2^2$ impar en rama directa ($g_1 = \pm k W$, $k \in \{1, 2\}$). Escribiendo $W = 16 t + 1$ ($t \in \mathbb{Z}$),
+\[
+W^2 = 256 t^2 + 32 t + 1 = 32 (8 t^2 + t) + 1 \equiv 1 \pmod{32}.
+\]
+Distinguimos los dos casos determinados por el Paso 1:
+\begin{enumerate}
+\item \emph{Caso $V \bmod 5 \in \{1, 2\}$ ($k = 1$):} entonces $g_1^2 = W^2 \equiv 1 \pmod{32}$. Como $S = g_1^2 + g_2^2$ es impar y $g_1^2$ es impar, $g_2^2$ debe ser par, luego $g_2 = 2 u$ ($u \in \mathbb{Z}$) y $g_2^2 = 4 u^2$. Como los cuadrados m\'odulo $8$ son $\{0, 1, 4\}$, los m\'ultiplos $4 u^2 \bmod 32$ recorren exactamente $\{0, 4, 16\}$. Sumando $g_1^2 \equiv 1 \pmod{32}$ resulta
+\[
+S \bmod 32 \in \{1, 5, 17\},
+\]
+lo que excluye inmediatamente $13, 21$ y $29 \pmod{32}$.
+
+\item \emph{Caso $V \bmod 5 \in \{3, 4\}$ ($k = 2$):} entonces $g_1^2 = 4 W^2 \equiv 4 \pmod{32}$ (par). Como $S$ es impar, $g_2$ debe ser impar, luego $g_2 = 2 u + 1$ y
+\[
+g_2^2 = 4 u (u + 1) + 1 \equiv 1 \pmod 8 \implies g_2^2 \bmod 32 \in \{1, 9, 17, 25\}.
+\]
+Por una parte, $S \bmod 32 \in \{5, 13, 21, 29\}$ (Motor 1). Por otra parte, al ser $g_2$ impar se tiene $g_2 \neq 0$, luego $g_2^2 > 0$ y
+\[
+S = 4 W^2 + g_2^2 > 4 W^2.
+\]
+En particular, bajo la cota $S \le 4 W^2$, los residuos $V \bmod 5 \in \{3, 4\}$ quedan cerrados incondicionalmente (Motor 2).
+\end{enumerate}
+
+\section{Paso 4: Cota estricta en rama conjugada (Motor 3) y testigos (Motor 4)}
+
+En la rama conjugada con $S = g_1^2 + g_2^2$ impar y $V \bmod 5 \in \{2, 4\}$, el Paso 2 fuerza $k = 3$ y la existencia de $m \in \mathbb{Z}$ tal que $2 S = 9 W^2 + m^2$. Como $S$ es impar, $2 S \equiv 2 \pmod 4$. Si fuera $m = 0$, tendr\'iamos $9 W^2 \equiv W^2 \equiv 2 \pmod 4$, imposible porque $W^2 \bmod 4 \in \{0, 1\}$. Luego $m \neq 0$, $m^2 \ge 1$ y $9 W^2 < 2 S$ (Motor 3).
+
+La Tabla~\ref{tab:resumen1552} resume la tabla completa de ramas, residuos y testigos constructivos verificados en \path{PRUEBAS/verificar_teorema_1552_sympy.py} y en el Motor 4 (\path{testigos_realizacion_y_necesidad_1552}).
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|l|c|c|c|l|}
+\hline
+Rama y filtro $\bmod\,5$ & $k$ forzado & Residuos $\bmod\,32$ & Cota forzada & Testigo exacto ($W = 17$) \\
+\hline
+Directa, $V \in \{1, 2\}$ & $1$ & $\{1, 5, 17\}$ & $W^2 \le S$ & $g_2 = 0, 2, 20 \Rightarrow S = 289, 293, 689$ \\
+Directa, $V \in \{3, 4\}$ & $2$ & $\{5, 13, 21, 29\}$ & $4 W^2 < S$ & $g_1 = 34, g_2 = 1 \Rightarrow S = 1\,157 > 1\,156$ \\
+Conjugada, $V \in \{1, 3\}$ & $1$ & --- & $W^2 < 2 S$ & $2 S = W^2 + m^2$ ($m \neq 0$) \\
+Conjugada, $V \in \{2, 4\}$ & $3$ & --- & $9 W^2 < 2 S$ & $2 S = 9 W^2 + m^2$ ($m \neq 0$) \\
+\hline
+\end{tabular}
+\tablacaption{Resumen estructural de las cuatro subramas del Teorema \#1552 y sus realizaciones.}
+\label{tab:resumen1552}
+\end{center}
+
+Adem\'as, los dos contraejemplos certificados en el Motor 4 muestran que ninguna hip\'otesis es redundante:
+\begin{itemize}
+\item Sin $W \equiv 1 \pmod{16}$: con $W = 3$, $k = 1$, $g_1 = 3$, $g_2 = 2$, se obtiene $S = 13 \equiv 13 \pmod{32}$ y $13 \equiv 2 \cdot 3^2 \pmod 5$ ($V = 2$), violando la exclusi\'on de $13 \bmod 32$.
+\item Sin $5 \nmid W$: con $W = 5$, $k = 2$, $g_1 = 10$, $g_2 = 5$, se obtiene $S = 125 \equiv 1 \cdot 5^2 \pmod 5$ ($V = 1$), violando $V \equiv 1 \implies k = 1$.
+\end{itemize}
+
+\section{Paso 5: Tablas exhaustivas m\'odulo $5$ y separaci\'on de clases m\'odulo $32$}
+
+Para dejar completamente transparente la verificaci\'on finita que realiza Lean 4 en los Pasos 1 y 2, la Tabla~\ref{tab:mod5_exhaustiva} recoge los $2 \times 3 = 6$ casos de $(W^2 \bmod 5,\; r^2 \bmod 5)$ en cada rama ($r = g_2$ en rama directa, $r = m$ en rama conjugada), confirmando la disyunci\'on exacta entre las clases no nulas de $V \bmod 5$.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$W^2 \bmod 5$ & $r^2 \bmod 5$ & Directa ($k=1$) & Directa ($k=2$) & Conjugada ($k=1$) & Conjugada ($k=3$) \\
+\hline
+$1$ & $0$ & $V \equiv 1$ & $V \equiv 4$ & $V \equiv 3$ & $V \equiv 2$ \\
+$1$ & $1$ & $V \equiv 2$ & $V \equiv 0$ & $V \equiv 1$ & $V \equiv 0$ \\
+$1$ & $4$ & $V \equiv 0$ & $V \equiv 3$ & $V \equiv 0$ & $V \equiv 4$ \\
+$4$ & $0$ & $V \equiv 1$ & $V \equiv 4$ & $V \equiv 3$ & $V \equiv 2$ \\
+$4$ & $1$ & $V \equiv 0$ & $V \equiv 3$ & $V \equiv 0$ & $V \equiv 4$ \\
+$4$ & $4$ & $V \equiv 2$ & $V \equiv 0$ & $V \equiv 1$ & $V \equiv 0$ \\
+\hline
+\multicolumn{2}{|c|}{\textbf{Conjunto de $V \bmod 5$}} & $\{0, 1, 2\}$ & $\{0, 3, 4\}$ & $\{0, 1, 3\}$ & $\{0, 2, 4\}$ \\
+\hline
+\end{tabular}
+\tablacaption{Tabla exhaustiva de $V \bmod 5$ en ambas ramas bajo $5 \nmid W$ ($r = g_2$ en directa, $r = m$ en conjugada).}
+\label{tab:mod5_exhaustiva}
+\end{center}
+
+Obs\'ervese finalmente la interacci\'on entre los dos m\'odulos en la rama directa:
+\begin{itemize}
+\item El conjunto total de residuos impares m\'odulo $32$ tiene cardinal $16$, de los cuales $8$ satisfacen $S \equiv 1 \pmod 4$: $\{1, 5, 9, 13, 17, 21, 25, 29\}$.
+\item Cuando $V \bmod 5 \in \{1, 2\}$ ($k = 1$), el Teorema \#1552 y el Motor 1 restringen $S \bmod 32$ a solo $3$ residuos ($\{1, 5, 17\}$), descartando los $5$ restantes ($\{9, 13, 21, 25, 29\}$).
+\item Cuando $V \bmod 5 \in \{3, 4\}$ ($k = 2$), el Motor 1 restringe $S \bmod 32$ a $\{5, 13, 21, 29\}$ (todos congruentes con $5 \pmod 8$) y el Motor 2 cierra por tama\~no toda configuraci\'on con $S \le 4 W^2$.
+\end{itemize}
+\section{Paso 6: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+
+El paquete formal del Teorema \#1552 consta de dos m\'odulos Lean 4.36.0 + Mathlib compilados en serie (\path{LEAN_NUM_THREADS=1}, \path{-j 1}, \path{LEAN_ACTIVOS: 0}):
+
+\begin{enumerate}
+\item \path{Teorema1552FiltrosMod5Mod32.lean}: extracto puro autocontenido de \path{FORMAL_N3/ProyeccionDosBloquesC1_y_Delta48C2_8_159.lean} (l\'ineas 288--419) que certifica \path{filtros_mod5_SC2345_y_acoplamiento_mod32_c1_8_159} con \path{EXIT_CODE_1 = 0}, $0$ errores, $0$ advertencias, $0$ \path{sorry} y axiomas \path{propext}, \path{Classical.choice}, \path{Quot.sound}.
+\item \path{Teorema1552FiltrosMod5Mod32Verificado.lean}: objetivo Lake que importa el m\'odulo \path{Teorema1552FiltrosMod5Mod32} junto con imports focalizados de Mathlib (\path{Mathlib.Algebra.Order.Ring.Abs}, \path{Mathlib.Data.Int.Basic}, \path{Mathlib.Tactic.Ring}, \path{Mathlib.Tactic.Linarith}, \path{Mathlib.Tactic.NormNum}), certificando con \path{EXIT_CODE_2 = 0}, $0$ errores, $0$ advertencias, $0$ \path{sorry}, $0$ \path{sorryAx} y sin \path{native_decide}:
+\begin{itemize}
+\item \path{filtros_mod5_SC2345_y_acoplamiento_mod32_c1_8_159}: \path{propext}, \path{Classical.choice}, \path{Quot.sound};
+\item \path{clasificacion_exacta_mod32_directa_1552}: \path{propext}, \path{Classical.choice}, \path{Quot.sound};
+\item \path{cierre_cota_4W2_y_prohibidos_1552}: \path{propext}, \path{Classical.choice}, \path{Quot.sound};
+\item \path{cota_estricta_rama_conjugada_9W2_1552}: \path{propext}, \path{Classical.choice}, \path{Quot.sound};
+\item \path{testigos_realizacion_y_necesidad_1552}: \path{propext}, \path{Classical.choice}, \path{Quot.sound};
+\item \path{teorema_1552_maestro}: \path{propext}, \path{Classical.choice}, \path{Quot.sound}.
+\end{itemize}
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Cierre de alcance.}
+Quedan completamente demostrados y verificados en Lean 4 y SymPy los filtros exactos m\'odulo $5$ en \texttt{\#2--\#5 SC} (\texttt{EqD:r}), la clasificaci\'on completa $\bmod\,32$ en rama directa, el cierre bajo $S \le 4 W^2$, la cota estricta conjugada $9 W^2 < 2 S$ y los testigos de realizaci\'on y necesidad. Permanecen abiertos los reg\'imenes con $V \bmod 5 = 0$ o residuos $\{1, 5, 17\} \bmod 32$, el cierre global de $N_3$ y el problema general $9/9$ para $\omega(E) \ge 4$.
+
+\end{document}

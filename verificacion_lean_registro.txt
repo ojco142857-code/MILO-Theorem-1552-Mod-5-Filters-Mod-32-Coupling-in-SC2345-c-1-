@@ -1,0 +1,33 @@
+﻿=== REGISTRO DE VERIFICACION FORMAL — TEOREMA #1552 DE MILO ===
+FECHA_LOCAL_HONDA: 2026-12-20 12:47:08
+TOOLCHAIN: leanprover/lean4:v4.36.0 + Mathlib v4.36.0 (serie, LEAN_NUM_THREADS=1, -j 1)
+PAQUETE: Teorema1552FiltrosMod5Mod32
+
+--- [1/2] Teorema1552FiltrosMod5Mod32.lean ---
+'CuadradosMagicos3x3.Nivel3.Seccion8_159.filtros_mod5_SC2345_y_acoplamiento_mod32_c1_8_159' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_CODE_1: 0
+
+--- [2/2] Teorema1552FiltrosMod5Mod32Verificado.lean ---
+'CuadradosMagicos3x3.Nivel3.Seccion8_159.filtros_mod5_SC2345_y_acoplamiento_mod32_c1_8_159' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.Seccion8_159.clasificacion_exacta_mod32_directa_1552' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.Seccion8_159.cierre_cota_4W2_y_prohibidos_1552' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.Seccion8_159.cota_estricta_rama_conjugada_9W2_1552' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.Seccion8_159.testigos_realizacion_y_necesidad_1552' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CuadradosMagicos3x3.Nivel3.Seccion8_159.teorema_1552_maestro' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_CODE_2: 0
+
+LEAN_ACTIVOS: 0
